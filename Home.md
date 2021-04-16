@@ -15,3 +15,9 @@ There will soon be two versions of the PMDB application (with a third in plannin
 It is a huge benefit of Angular to be able to use "ng serve" to run just the front end Angular app and see updates from code changes almost immediately while developing.  However, to support being able to use "ng serve" in this project, some initially unplanned changes needed to be made to the architecture.
 
 This version of PMDB still relies on Spring Security for session management.  This works fine when the project is fully built and everything is running within a single servlet container.  However, when you try to run "ng serve" (with the built project running at the same time to provide back end services), things get more complicated.  Session state is lost on the front end and you have to deal with cross origin issues as well.  To support this, several cross origin supporting changes had to made and the session is maintained by utilizing header tokens with Spring Session. 
+
+What This Project Demonstrates
+* Angular (with Material)
+* Spring Boot
+* Maven build with Angular wrapped into a Spring Boot application
+* Other stuff
