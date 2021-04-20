@@ -1,5 +1,5 @@
 # PMDB - Personal Movie Database
-### Angular Edition
+_Angular Edition_
 
 PMDB provides a way to create a lists of movies which can be tagged with any number of attributes. Those lists can be searched, shared with other users, and associated and populated from movies listed on the Internet Movie Database (IMDb). Theses lists can be imported and exported from and to MS Excel files, and if so desired, stored by PMDB on the Amazon Web Services (AWS) cloud. Whether you are out, unsure if that movie on sale is already in your movie cabinet, or want a friend to be able to see what movies you have, the Personal Movie Database provides you web based mobile friendly access to your movies (assuming you keep your movie collection list up to date).
 
