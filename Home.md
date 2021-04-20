@@ -1,5 +1,5 @@
 # PMDB - Personal Movie Database
-Angular Edition
+**Angular Edition**
 ***
 
 PMDB provides a way to create a lists of movies which can be tagged with any number of attributes. Those lists can be searched, shared with other users, and associated and populated from movies listed on the Internet Movie Database (IMDb). Theses lists can be imported and exported from and to MS Excel files, and if so desired, stored by PMDB on the Amazon Web Services (AWS) cloud. Whether you are out, unsure if that movie on sale is already in your movie cabinet, or want a friend to be able to see what movies you have, the Personal Movie Database provides you web based mobile friendly access to your movies (assuming you keep your movie collection list up to date).
@@ -23,3 +23,13 @@ This version of PMDB still relies on Spring Security for session management.  Th
 * Spring Boot
 * Maven build with Angular wrapped into a Spring Boot application
 * Other stuff
+
+## Running in Development
+
+To start the full application: 
+1. Copy the development application.properties file into the same folder as the build jar.
+2. Run the jar: `java -jar pmdb-angular-x.x.x-SNAPSHOT.jar`
+
+Th work on the front end:
+1. Start the full application (as noted above).  In this case, the full application is only started to provide the back end services.
+2. In the root folder, run ng serve: `ng serve --base-href /pmdb/`
