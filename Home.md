@@ -24,6 +24,10 @@ This version of PMDB still relies on Spring Security for session management.  Th
 * Maven build with Angular wrapped into a Spring Boot application
 * Other stuff
 
+## Source Structure
+
+Source code between the Spring REST back end and Angular front end is aligned on the `src` folder.  Typically, it would probably be better to separate the two into separate Maven modules.  The choice to not to do this was just personal preference for this particular project.
+
 ## Running in Development
 
 To start the full application: 
