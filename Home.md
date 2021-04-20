@@ -29,7 +29,9 @@ This version of PMDB still relies on Spring Security for session management.  Th
 To start the full application: 
 1. Copy the development application.properties file into the same folder as the build jar.
 2. Run the jar: `java -jar pmdb-angular-x.x.x-SNAPSHOT.jar`
+3. In the browser, go to: http://localhost:8080/pmdb/
 
-Th work on the front end:
-1. Start the full application (as noted above).  In this case, the full application is only started to provide the back end services.
+To work on the front end:
+1. Start the full application (as noted above in steps 1 and 2).  In this case, the full application is only started to provide the back end services.
 2. In the root folder, run ng serve: `ng serve --base-href /pmdb/`
+3. In the browser, go to: http://localhost:4200/pmdb/
