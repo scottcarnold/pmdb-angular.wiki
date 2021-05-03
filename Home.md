@@ -39,3 +39,5 @@ To work on the front end:
 1. Start the full application (as noted above in steps 1 and 2).  In this case, the full application is only started to provide the back end services.
 2. In the root folder, run ng serve: `ng serve --base-href /pmdb/`
 3. In the browser, go to: http://localhost:4200/pmdb/
+
+One problem remains to be addressed to fully support front-end development with ng serve.  Currently mutating requests (e.g. POSTs) from the separate front-end will fail due to a CSRF issue.  As currently configured, when using ng serve, unlike the production build that uses relative URLs, the environment for development uses an absolute URL for the back-end services (http://localhost:8080/pmdb/).  However, the Angular interceptor for HttpClient will not include the CSRF token with absolute URLs.  A workaround for this will be required to support mutating requests in development; either a way to configure Angular to include the token on absolute URLs in the development environment, or providing a way to disable CSRF on the back end for development environment.
