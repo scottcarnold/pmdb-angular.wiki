@@ -1,0 +1,36 @@
+This somewhat unique combination of Angular with a Spring back-end warrants an explanation of how the authentication and authorization are handled.  In this application, Spring Security is running the show, and the user session is managed by Spring Session with session key passed between front and back end via request headers.
+
+## Authentication
+
+## Authorization
+
+There are three primary points where authorization is enforced.
+
+### Back-End Services
+
+In the SecurityConfig class, HttpSecurity is configured to protect all back-end services and ensure users have the proper authorization to call those services.
+
+Once beyond paths that are set to permit all, access to services is secured by lines such as:
+
+`.antMatchers("/**").hasRole("USER");`
+
+This can be expanded to include additional roles and various paths.  However, note that front end paths are not being protected:
+
+`.antMatchers("/collections*").permitAll()    // front end connections paths
+.antMatchers("/movies*").permitAll()         // front end movies paths`
+
+Protecting these front end paths is the job of the Angular application.
+
+### Front-End Guards
+
+Front end routes are protected using Angular guards.
+
+`const routes: Routes = [
+  { path: 'collections', component: CollectionListComponent, canActivate: [AuthGuard] },
+  ...`
+
+The AuthGuard checks with the front end AuthService to verify user has been authenticated, routing them to login if not.  Similarly, other guards will prevent access to routes for which the user does not have appropriate roles for.
+
+### Front-End HttpInterceptor
+
+The HttpInterceptor is in the app.module.ts class file.  This interceptor adds necessary auth headers to back-end requests, but it also looks for 401 unauthorized errors and redirects the user to the login page when those occur.  This normally only happens on a failed login attempt.
