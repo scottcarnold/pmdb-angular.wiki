@@ -2,6 +2,18 @@ This somewhat unique combination of Angular with a Spring back-end warrants an e
 
 ## Authentication
 
+On the back-end, Spring is configured for basic authentication.
+
+`protected void configure(HttpSecurity http) throws Exception {`
+	`http.httpBasic()`
+
+On the front-end, and HttpInterceptor adds additional headers to each request to the back end.
+
+`.set('X-Requested-With', 'XMLHttpRequest')`
+
+`.set('X-Auth-Token', this.authService.xAuthToken)`
+
+
 ## Authorization
 
 There are three primary points where authorization is enforced.
