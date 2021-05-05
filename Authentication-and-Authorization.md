@@ -13,6 +13,7 @@ On the front-end, and HttpInterceptor adds additional headers to each request to
 
 `.set('X-Auth-Token', this.authService.xAuthToken)`
 
+During a login attempt, the front-end will pass an additional authorization header with username and password, and if authenticated, save the user details and authorization tokens for later requests.
 
 ## Authorization
 
