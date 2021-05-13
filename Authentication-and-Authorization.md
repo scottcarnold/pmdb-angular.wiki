@@ -11,13 +11,13 @@ On the front-end, and HttpInterceptor adds additional headers to each request to
 
 `.set('X-Requested-With', 'XMLHttpRequest')`
 
-`.set('X-Auth-Token', this.authService.xAuthToken)`
+`.set('X-Auth-Token', this.authService.getXAuthToken())`
 
 During a login attempt, the front-end will pass an additional authorization header with username and password, and if authenticated, save the user details and authorization tokens for later requests.  One important question is *where* to save them to.  
 
 During early development, user details and tokens were stored directly in the AuthService service class, but this was problematic.  Under some circumstances, the AuthService class would get reconstructed, and the front end would forget that it was already authenticated.  This could happen, for example, when visiting the collections page.  On initial visit following in application navigation, the URL is rewritten to collections and everything seems fine.  But if the user then reloads the page with the same collections URL, it would lead to the same route, but the AuthService class would get reconstructed.  To handle this undesirable result, storage of the user information was moved to local storage that the AuthService then references.  This preserves the authentication information even if the AuthService is recreated.
 
-One remaining potential issue with the AuthService getting recreated is that it also has a Subject that can be subscribed to by any component that wants to be notified of user changes (new user login, user logout).  Does this Subject also need to be stored in local storage?  Can it be?  Or by simply having at least one subscriber, will it ensure that the AuthService will persist and not get recreated?  These questions remain open at the time of this writing. 
+A remaining potential issue with the AuthService getting recreated is that it also has a Subject that can be subscribed to by any component that wants to be notified of user changes (new user login, user logout).  Does this Subject also need to be stored in local storage?  Can it be?  Or by simply having at least one subscriber, will it ensure that the AuthService will persist and not get recreated?  In addition, is additional work needed to ensure the authentication information stored in local storage is cleared out when the user leaves the application without using the logout link?  These questions remain open at the time of this writing.
 
 ## Authorization
 
