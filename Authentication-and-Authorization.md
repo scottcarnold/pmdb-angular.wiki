@@ -33,7 +33,7 @@ Once beyond paths that are set to permit all, access to services is secured by l
 
 This can be expanded to include additional roles and various paths.  However, note that front end paths are not being protected:
 
-`.antMatchers("/collections*").permitAll()    // front end connections paths`
+`.antMatchers("/collections*").permitAll()    // front end collections paths`
 
 `.antMatchers("/movies*").permitAll()         // front end movies paths`
 
